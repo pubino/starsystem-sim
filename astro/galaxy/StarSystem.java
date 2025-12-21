@@ -2,7 +2,6 @@ package astro.galaxy;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.applet.*;
 // import java.awt.image.*;
 // import java.util.*;
 // import java.io.*;
@@ -12,7 +11,7 @@ import javax.swing.*;
 
 import myutil.*;
 
-public class StarSystem extends JApplet implements ActionListener, WindowListener,
+public class StarSystem extends JPanel implements SimApp, ActionListener, WindowListener,
 						ItemListener
 {	
         JTextField ROTRATE;
@@ -154,7 +153,7 @@ public class StarSystem extends JApplet implements ActionListener, WindowListene
 	    ssc.setSize(600,600);
 	    ssc.setVisible(true);
 
-	    Container c = getContentPane();
+	    Container c = this;
 	    c.setLayout(new BoxLayout(c, BoxLayout.Y_AXIS));
 	    c.add(ssc);
 	    c.add(cp);
@@ -163,6 +162,10 @@ public class StarSystem extends JApplet implements ActionListener, WindowListene
 	    c.add(bp);
 	    // add(ssc);
 	    // ssc.show();
+	}
+
+	public void start() {
+		// No-op for this simulation
 	}
 
 	public void itemStateChanged(ItemEvent e) {
