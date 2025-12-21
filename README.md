@@ -1,6 +1,6 @@
 # Star System Simulator
 
-A Java-based N-body gravitational simulator for binary/multi-star systems with dust particles. Features adjustable mass and velocity ratios, zoom controls, and trail visualization.
+A Java-based N-body gravitational simulator by Prof. Robert Vanderbei (Princeton University) for binary/multi-star systems with dust particles. Features adjustable mass and velocity ratios, zoom controls, and trail visualization.
 
 ## Overview
 
