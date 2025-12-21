@@ -1,6 +1,6 @@
 # Star System Simulator
 
-Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps).
+Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#starsystem-sim).
 
 A Java-based N-body gravitational simulator by Prof. Robert Vanderbei (Princeton University) for binary/multi-star systems with dust particles. Features adjustable mass and velocity ratios, zoom controls, and trail visualization.
 
