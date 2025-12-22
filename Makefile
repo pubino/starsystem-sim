@@ -19,6 +19,30 @@ SHELL := /bin/bash
 # Minimum Java version required
 MIN_JAVA_VERSION := 25
 
+# Check for Java availability (actually test javac, not just if it exists)
+JAVA_WORKS := $(shell javac -version 2>&1 | grep -q "javac" && echo yes)
+JAVA_VERSION := $(shell javac -version 2>&1 | grep -o '[0-9]\+' | head -1)
+
+.PHONY: check-java
+check-java:
+ifneq ($(JAVA_WORKS),yes)
+	@echo "Error: Java compiler (javac) not found."
+ifeq ($(shell uname),Darwin)
+	@echo "Install Java on macOS with brew install openjdk and add it to your PATH."
+else
+	@echo "Please install a Java Development Kit (JDK)."
+endif
+	@exit 1
+else ifeq ($(shell test $(JAVA_VERSION) -lt $(MIN_JAVA_VERSION) && echo yes),yes)
+	@echo "Error: Java $(MIN_JAVA_VERSION)+ required, but found Java $(JAVA_VERSION)."
+ifeq ($(shell uname),Darwin)
+	@echo "Install Java on macOS with brew install openjdk and add it to your PATH."
+else
+	@echo "Please install a Java Development Kit (JDK)."
+endif
+	@exit 1
+endif
+
 # Directories
 PROJECT_DIR := $(shell pwd)
 BUILD_DIR := $(PROJECT_DIR)/build
