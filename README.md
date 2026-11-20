@@ -1,8 +1,16 @@
 # Star System Simulator
 
+[Run in your browser](https://pubino.github.io/starsystem-sim/).
+
+The browser uses Pyodide and NumPy to run the original Sun–Jupiter–Saturn model with
+massless dust. It preserves the initial half kick, then a drift and full kick per
+step. Collisions hide particles while their trajectories continue. The browser
+starts with 10,000 bodies and allows up to 20,000. Reset uses a fixed Java-compatible seed.
+
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#starsystem-sim).
 
-A Java-based N-body gravitational simulator by Prof. Robert Vanderbei (Princeton University) for binary/multi-star systems with dust particles. Features adjustable mass and velocity ratios, zoom controls, and trail visualization.
+A Java-based N-body gravitational simulator by Prof. Robert Vanderbei (Princeton University) with the Sun, Jupiter, Saturn, and a dust ring. Features adjustable mass and velocity ratios, zoom controls, and trail visualization.
 
 ## Overview
 
@@ -100,3 +108,21 @@ The simulation uses:
 
 This simulator was originally written as a Java Applet for web browsers. It has been updated to run as a standalone desktop application.
 
+
+## Browser development
+
+Preview the app locally using Docker or Python 3.13 with uv.
+
+```sh
+docker-compose up --build preview
+uv sync --locked
+uv run python scripts/build_site.py
+uv run python -m http.server 8000 --bind 127.0.0.1 --directory build/site
+```
+
+Run the same Java parity, Chromium, lint, and type checks used in CI.
+
+```sh
+docker-compose run --build --rm -T js-check
+docker-compose run --build --rm -T test
+```

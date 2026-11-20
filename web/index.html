@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Star System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><a href="https://pubino.github.io/vanderbei-apps/#starsystem-sim">Vanderbei’s applications</a> · Princeton University</p>
+      <h1>Star System</h1>
+      <p class="intro">Follow a ring of dust as the Sun, Jupiter, and Saturn pull on it. Change Jupiter’s mass or the dust’s starting velocity to see how the ring evolves.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="simulation-heading">
+      <h2 id="simulation-heading">Simulation</h2>
+      <div class="viewer">
+        <div class="sky">
+          <div class="sky-frame">
+            <canvas id="plot" width="640" height="640" role="img" aria-label="Orbits of the Sun, planets, and dust"></canvas>
+            <span id="loading" class="loading">Loading Python…</span>
+          </div>
+          <ul class="plot-legend" aria-label="Body colors">
+            <li><span class="swatch sun"></span> Sun</li>
+            <li><span class="swatch jupiter"></span> Jupiter</li>
+            <li><span class="swatch saturn"></span> Saturn</li>
+          </ul>
+          <dl class="facts">
+            <div><dt>Step</dt><dd id="iteration">—</dd></div>
+            <div><dt>Elapsed years</dt><dd id="time">—</dd></div>
+            <div><dt>Dust remaining</dt><dd id="dust-count">—</dd></div>
+          </dl>
+        </div>
+        <form id="settings" class="controls">
+          <fieldset id="inputs" disabled>
+            <legend class="sr-only">Initial conditions</legend>
+            <div class="form-grid">
+              <label class="field">Bodies<input type="number" min="3" max="20000" step="1" value="10000" required></label>
+              <label class="field">Jupiter mass ratio<input type="number" min="0" max="1000" step="any" value="1" required></label>
+              <label class="field">Dust velocity ratio<input type="number" min="-100" max="100" step="any" value="1" required></label>
+              <label class="field">Step (years)<input type="number" min="0.0000001" max="0.2" step="any" value="0.01" required></label>
+              <label class="field">Rotation (rad/year)<input type="number" min="-1000" max="1000" step="any" value="0" required></label>
+              <label class="field" title="Steps per rendered frame">Warp<input id="warp" type="number" min="1" max="64" step="1" value="5" required></label>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button id="play" disabled>Start</button>
+            <button id="step" class="secondary" type="button" disabled>Step</button>
+            <button id="reset" class="secondary" type="button" disabled>Reset</button>
+          </div>
+          <div class="view-controls">
+            <div class="zoom" role="group" aria-label="Zoom">
+              <button id="zoom-out" type="button" class="secondary" aria-label="Zoom out">−</button>
+              <button id="zoom-in" type="button" class="secondary" aria-label="Zoom in">+</button>
+            </div>
+            <label class="switch"><input id="dust" type="checkbox" checked> Show dust</label>
+            <label class="switch"><input id="trails" type="checkbox"> Show trails</label>
+          </div>
+          <p class="hint">The body count includes the Sun and both planets.</p>
+          <p id="status" class="hint" role="status">Loading the Python engine…</p>
+          <p id="error" role="alert" hidden></p>
+          <button id="retry" class="secondary" type="button" hidden>Reload</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>Based on Robert Vanderbei’s original Java application. Python runs in your browser via
+        <a href="https://pyodide.org/">Pyodide</a>. <a href="https://github.com/pubino/starsystem-sim">Source on GitHub</a>.</p>
+    </footer>
+    <noscript><p>Enable JavaScript to run Python in your browser.</p></noscript>
+  </main>
+</body>
+</html>
