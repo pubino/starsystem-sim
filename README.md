@@ -56,10 +56,9 @@ open dist/StarSystemSimulator.app
 5. Toggle **Show/Hide Trails** to see particle paths
 6. Toggle **Show/Hide Dust** to focus on major bodies
 
-### Numerical Integrators
+### Numerical Integration
 
-- **Midpoint (Leapfrog)**: Symplectic integrator (default)
-- **RungeKutta4**: Classic 4th-order Runge-Kutta
+The desktop and browser use the same staggered leapfrog update.
 
 ## Development
 
